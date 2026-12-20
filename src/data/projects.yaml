@@ -1,0 +1,24 @@
+# Your projects, shown in `order` (lowest first) on the Projects page.
+# Optional fields — delete a line to hide it:
+#   github, demo    links shown on the card
+#   featured        false = Projects page only, not the home page (default: true)
+#   highlights      extra bullet points, shown on the Projects page only
+#   image           screenshot: a full URL, or a file in public/projects/ (e.g. projects/my-app.png)
+
+- id: project-one
+  order: 1
+  title: 2D Physics Engine with custom OpenGL renderer # TODO
+  description: A short sentence on what it does and why it's interesting — the problem, your approach, and the result. # TODO
+  tech: [C++, OpenGL, GoogleTest] # TODO
+  github: https://github.com/xeaK-z/project-one # TODO
+  demo: https://example.com # TODO
+  highlights:
+    - A specific thing you built or solved, with numbers if you have them. # TODO
+    - Another technical detail worth mentioning in an interview. # TODO
+
+- id: simpleshell
+  order: 2
+  title: simpleshell # TODO
+  description: Another short description. Mention anything you're proud of, like performance numbers or users. # TODO
+  tech: [C] # TODO
+  github: https://github.com/xeaK-z/project-two # TODO

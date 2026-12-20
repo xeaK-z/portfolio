@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatMonth } from '../utils/url';
+
+const jobs = (await getCollection('experience')).sort(
+  (a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
+);
+---
+
+<Base title="Experience" description="Where I've worked and what I've done.">
+  <h1>Experience</h1>
+  <p class="lede">Where I've worked and what I've done.</p>
+
+  <ol class="experience">
+    {
+      jobs.map(({ data }) => (
+        <li class="job">
+          <div class="job-head">
+            <h2>
+              {data.role}
+              <span class="job-org">
+                {' · '}
+                {data.url ? <a href={data.url}>{data.organization}</a> : data.organization}
+              </span>
+            </h2>
+            <p class="job-meta">
+              <time datetime={data.start.toISOString().slice(0, 7)}>{formatMonth(data.start)}</time>
+              {' – '}
+              {data.end ? (
+                <time datetime={data.end.toISOString().slice(0, 7)}>{formatMonth(data.end)}</time>
+              ) : (
+                'Present'
+              )}
+              {data.location && <span> · {data.location}</span>}
+            </p>
+          </div>
+          {data.highlights.length > 0 && (
+            <ul class="job-highlights">
+              {data.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+          )}
+          {data.tech.length > 0 && (
+            <ul class="tags" aria-label="Technologies">
+              {data.tech.map((t) => <li>{t}</li>)}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</Base>

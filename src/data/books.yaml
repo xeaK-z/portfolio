@@ -1,0 +1,73 @@
+# Your reading list. `status` is one of: reading | read | want-to-read
+# Books show in the order they appear in this file. A section with no books is hidden.
+# For the cover, either:
+#   - set `isbn` and a cover is fetched from Open Library automatically, or
+#   - set `cover` to an image URL, or a file in public/covers/ (e.g. covers/my-book.jpg)
+# With neither, a plain placeholder cover with the title is shown.
+#
+# Example:
+# - id: pragmatic-programmer
+#   title: The Pragmatic Programmer
+#   author: David Thomas & Andrew Hunt
+#   status: reading
+#   isbn: "9780135957059"
+
+- id: ddia-2nd-edition
+  title: Designing Data-Intensive Applications (2nd Edition)
+  author: Martin Kleppmann & Chris Riccomini
+  status: reading
+  cover: covers/ddia-2nd-edition.jpg
+
+- id: hands-on-ml-3rd-edition
+  title: Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow (3rd Edition)
+  author: Aurélien Géron
+  status: reading
+  isbn: "9781098125974"
+
+- id: clean-architecture
+  title: Clean Architecture
+  author: Robert C. Martin
+  status: read
+  isbn: "9780134494166"
+
+- id: clean-code
+  title: Clean Code
+  author: Robert C. Martin
+  status: read
+  isbn: "9780132350884"
+
+- id: tdd-by-example
+  title: "Test-Driven Development: By Example"
+  author: Kent Beck
+  status: read
+  isbn: "9780321146533"
+
+- id: software-testing-foundations
+  title: Software Testing Foundations
+  author: Andreas Spillner, Tilo Linz & Hans Schaefer
+  status: read
+  isbn: "9781937538422" # 4th edition
+
+- id: operating-system-concepts
+  title: Operating System Concepts
+  author: Abraham Silberschatz, Peter B. Galvin & Greg Gagne
+  status: read
+  isbn: "9781118063330" # 9th edition
+
+- id: computer-networks
+  title: Computer Networks
+  author: Andrew S. Tanenbaum & David J. Wetherall
+  status: read
+  isbn: "9780132126953" # 5th edition
+
+- id: game-physics-engine-development
+  title: Game Physics Engine Development (2nd Edition)
+  author: Ian Millington
+  status: read
+  isbn: "9780123819765"
+
+- id: 3d-math-primer
+  title: 3D Math Primer for Graphics and Game Development (2nd Edition)
+  author: Fletcher Dunn & Ian Parberry
+  status: read
+  isbn: "9781568817231"

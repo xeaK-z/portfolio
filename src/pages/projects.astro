@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Projects" description="Things I've built.">
+  <h1>Projects</h1>
+  <p class="lede">Things I've built.</p>
+
+  <ul class="projects">
+    {projects.map(({ data }) => <ProjectCard project={data} full />)}
+  </ul>
+</Base>

@@ -1,0 +1,17 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "clean": "node -e \"require('fs').rmSync('node_modules/.vite',{recursive:true,force:true,maxRetries:10,retryDelay:200})\"",
+    "dev:clean": "npm run clean && astro dev"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  }
+}

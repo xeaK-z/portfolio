@@ -1,0 +1,22 @@
+# Your experience, newest first (sorted by `start` automatically).
+# Dates are YYYY-MM. Leave out `end` for a current role (shows "Present").
+# `url`, `location`, `tech` and `highlights` are optional.
+# Jobs, internships, research, TA roles, volunteering, clubs — anything relevant.
+
+- id: past-1
+  role: Teaching Assistant # TODO
+  organization: Dublin City University
+  location: Dublin, Ireland # TODO
+  start: 2025-09
+  end: 2026-05
+  highlights:
+    - Ran weekly lab sessions for over 100+ first year students enrolled in first year COMSCI/Data Science # TODO
+  tech: [Python] # TODO
+
+- id: current
+  role: Hospitality Assistant
+  organization: Compass Group 
+  location: Dublin 
+  start: 2025-05
+  highlights:
+    - Bartending under high pressure environments

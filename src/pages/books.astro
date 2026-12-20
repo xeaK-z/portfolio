@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { assetUrl } from '../utils/url';
+
+const books = await getCollection('books');
+
+const sections = [
+  { status: 'reading', heading: 'Currently reading' },
+  { status: 'read', heading: 'Read' },
+  { status: 'want-to-read', heading: 'Want to read' },
+] as const;
+
+function coverSrc(book: (typeof books)[number]['data']): string | undefined {
+  if (book.cover) return assetUrl(book.cover);
+  if (book.isbn) return `https://covers.openlibrary.org/b/isbn/${book.isbn.replace(/-/g, '')}-M.jpg?default=false`;
+  return undefined;
+}
+---
+
+<Base title="Books" description="What I'm reading, what I've read, and what's next.">
+  <h1>Books</h1>
+  <p class="lede">What I'm reading, what I've read, and what's next.</p>
+
+  {
+    sections.map(({ status, heading }) => {
+      const list = books.filter((b) => b.data.status === status);
+      if (list.length === 0) return null;
+      return (
+        <section id={status}>
+          <h2>{heading}</h2>
+          <ul class="books">
+            {list.map(({ data }) => {
+              const src = coverSrc(data);
+              return (
+                <li class="book">
+                  <div class="cover">
+                    <span class="cover-fallback" aria-hidden="true">{data.title}</span>
+                    {src && (
+                      <img src={src} alt={`Cover of ${data.title}`} loading="lazy" width="180" height="270" onerror="this.remove()" />
+                    )}
+                  </div>
+                  <p class="book-title">{data.title}</p>
+                  <p class="book-author">{data.author}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      );
+    })
+  }
+</Base>

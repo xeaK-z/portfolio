@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { assetUrl } from '../utils/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  // `full` adds the screenshot and highlights (used on the Projects page).
+  full?: boolean;
+}
+
+const { project: p, full = false } = Astro.props;
+---
+
+<li class="card">
+  {
+    full && p.image && (
+      <img class="card-image" src={assetUrl(p.image)} alt={`Screenshot of ${p.title}`} loading="lazy" />
+    )
+  }
+  <h3>{p.title}</h3>
+  <p>{p.description}</p>
+  {
+    full && p.highlights.length > 0 && (
+      <ul class="card-highlights">
+        {p.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+    )
+  }
+  {
+    p.tech.length > 0 && (
+      <ul class="tags" aria-label="Technologies">
+        {p.tech.map((t) => <li>{t}</li>)}
+      </ul>
+    )
+  }
+  {
+    (p.github || p.demo) && (
+      <p class="card-links">
+        {p.github && <a href={p.github}>Code</a>}
+        {p.demo && <a href={p.demo}>Live demo</a>}
+      </p>
+    )
+  }
+</li>

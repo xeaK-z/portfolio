@@ -1,0 +1,33 @@
+---
+import { url } from '../utils/url';
+import ThemeToggle from './ThemeToggle.astro';
+
+const nav = [
+  { href: url(), label: 'Home' },
+  { href: url('projects/'), label: 'Projects' },
+  { href: url('experience/'), label: 'Experience' },
+  { href: url('blog/'), label: 'Blog' },
+  { href: url('books/'), label: 'Books' },
+];
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isActive = (href: string) =>
+  href === url() ? path === href : path.startsWith(href);
+---
+
+<header class="site-header">
+  <nav aria-label="Main">
+    <ul>
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <ThemeToggle />
+  </nav>
+</header>

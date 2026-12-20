@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../config';
+import { url } from '../utils/url';
+
+const projects = (await getCollection('projects', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const reading = await getCollection('books', ({ data }) => data.status === 'reading');
+// Joins titles as "A", "A and B", or "A, B and C".
+const separator = (i: number) => (i === 0 ? '' : i === reading.length - 1 ? ' and ' : ', ');
+---
+
+<Base>
+  <section class="intro">
+    <h1>{SITE.name}</h1>
+    {SITE.intro.map((p) => <p class="lede">{p}</p>)}
+    <p class="links">
+      <a href={SITE.links.github}>GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href={SITE.links.linkedin}>LinkedIn</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>What I'm currently doing</h2>
+    <ul class="now lede">
+      {SITE.now.map((item) => <li>{item}</li>)}
+      {
+        reading.length > 0 && (
+          <li>
+            Currently reading{' '}
+            {reading.map(({ data }, i) => (
+              <>{separator(i)}<a href={url('books/#reading')}><cite>{data.title}</cite></a></>
+            ))}.
+          </li>
+        )
+      }
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="projects">
+      {projects.map(({ data }) => <ProjectCard project={data} />)}
+    </ul>
+    <p class="more"><a href={url('projects/')}>All projects →</a></p>
+  </section>
+
+  <section>
+    <h2>Interests</h2>
+    <ul class="now lede">
+      {SITE.interests.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+</Base>

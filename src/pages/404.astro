@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../utils/url';
+---
+
+<Base title="Not found">
+  <h1>Page not found</h1>
+  <p>That page doesn't exist. <a href={url()}>Go home</a>.</p>
+</Base>
